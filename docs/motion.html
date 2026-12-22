@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rotating carousel · Labware Storage V3</title>
+<link rel="stylesheet" href="journal.css"><link rel="stylesheet" href="motion.css"></head><body>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg width="37" height="32" viewBox="0 0 37 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 8h9c9 0 7 14 16 14h7M2 15h8c7 0 5 14 16 14h3M2 22h6c6 0 5-19 17-19h9M24 10h10"/></svg>LS <span>Engineering Journal</span></a>
+<nav><a href="#motion">Playback</a><a href="#findings">Findings</a><a href="#method">Method</a><a href="compare.html">Steady cases</a></nav>
+<button id="copy">Copy view link</button></div></header>
+<main class="wrap">
+<div id="motion"><div class="eyebrow">Labware Storage V3 &nbsp; / &nbsp; Transient airflow</div><h1>Airflow during carousel rotation</h1><p><a href="combined.html">Explore the whole LS with paired deflectors and rotation</a></p>
+<p>Watch the empty carousel accelerate to 1 rpm with 5 L/s entering the lower port. The replay covers 60° of travel, or two caddy spacings.</p></div>
+<div class="dashboard">
+<div class="monitor">
+<div class="hud2"><div><span class="lamp"></span> <b id="caseLabel">Clockwise</b></div><span id="pose">0°</span></div>
+<div class="screen"><canvas id="scene" width="1120" height="1050" aria-label="Air velocity across the moving STEP assembly"></canvas><span id="loading">Loading saved velocity fields…</span></div>
+<div class="scalehead"><b id="unit">Air speed · mm/s</b><span id="sliceName"></span></div>
+<div id="scale"></div><div id="ticks"></div>
+<div class="timeline"><button id="play" aria-label="Play or pause animation">Pause</button><input id="time" type="range" min="0" max="82" step="1" value="0" aria-label="Saved time frame"><output id="clock">0.00 s</output><button id="rewind">Restart</button></div>
+</div>
+<div class="options">
+<div class="heading">Carousel motion</div>
+<div class="seg" id="spin"><button data-spin="still">Stopped</button><button data-spin="cw" aria-pressed="true">Clockwise</button><button data-spin="ccw">Counterclockwise</button></div>
+<div class="heading">Airflow map</div>
+<div class="seg" id="mode"><button data-map="speed" aria-pressed="true">Air speed</button><button data-map="diff">Change vs. stopped</button></div>
+<div class="pair"><label>Section<select id="z"><option value="6">Upper return</option><option value="5">Upper nests</option><option value="4">Scanner gap</option><option value="3" selected>Middle nests</option><option value="2">Below plate</option><option value="1">Lower nests</option><option value="0">Lower inlet</option></select></label>
+<label>Playback rate<select id="rate"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+<div class="seg" id="angle"><button data-view="top" aria-pressed="true">Top view</button><button data-view="tilt">3D cutaway</button></div>
+<label class="trace"><input type="checkbox" checked id="dots"> White trails show local flow direction</label>
+<p class="help" id="hint">The highlighted caddy marks rotation. Dashed boxes locate the two scanner gaps at applicable heights.</p>
+<div class="trend"><div class="heading">Regional mean speed · mm/s</div>
+<select id="region" aria-label="Speed chart region"><option value="8">Empty nest band</option><option value="6">Scanner cover gap</option><option value="7">Rear wall gap</option><option value="9">Lower center</option></select>
+<div class="stats"><div>Stopped<b id="st"></b></div><div>Clockwise<b id="cw"></b></div><div>Counterclockwise<b id="cc"></b></div></div>
+<canvas id="graph" width="810" height="252" aria-label="Time history of regional mean air speed for all three cases"></canvas><p class="help">Tap the chart to inspect a time. The chart averages the selected 3D region across heights.</p></div>
+</div></div>
+<div class="reading" id="findings"><div><div class="eyebrow">What to watch</div><h2>The strongest change is around the nests</h2>
+<p>The carousel pulls nearby air along with the caddies. Watch the colored band develop as the motor starts. In <strong>Change vs. stopped</strong>, orange shows faster air and blue shows slower air at the same time and location.</p>
+<p><strong>Near the scanner</strong>, the effect is smaller. The rear gap barely changes on average. Clockwise motion slows air at the cover gap, while counterclockwise motion speeds it up in this model.</p></div>
+<div><h3>Second caddy passage</h3><p>Mean speed in mm/s over the saved samples from 5.25 to 10.25 seconds.</p>
+<div class="scroll"><table><thead><tr><th>Region</th><th>Stopped</th><th>CW</th><th>CCW</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p>Higher speed can mean that air is circulating in a loop. These results alone do not establish faster air replacement, vapor distribution or sterilization.</p></div></div>
+<div class="reading" id="method"><div><div class="eyebrow">Model notes</div><h2>How the replay was calculated</h2><a href="motion.csv" download>Download time histories</a><p><a href="rotation.mp4">Watch side-by-side video</a></p><p><a href="compare.html">Open steady OpenFOAM comparisons</a></p></div>
+<div><h3>Same initial airflow, three motions</h3>
+<p>The starting velocity came from the stationary empty OpenFOAM case. A separate reduced 3D incompressible solver ran for 12 seconds with the carousel stopped before branching. Each branch uses the same closed cabinet, empty caddies, lower inlet and upper return. A fixed, assumed 5 L/s passes through both 50 mm ports. The previous model used a pressure outlet. The replay prescribes both port flows.</p>
+<p>The moving cases ramp linearly from rest to 1 rpm in 0.5 s. Direction is viewed from above. The underlying solution advances 320 times per second. Each of the 83 frames shows a saved velocity field, including the 0 s starting point. Replay loops to that initial condition after 10.25 s. Playback rate only changes viewing speed.</p>
+<h3>What the colors and trails mean</h3><p>Color encodes three-component air speed on a horizontal plane. The scale for speed is nonlinear and saturates at 120 mm/s. The difference scale spans ±40 mm/s. White trails move with the two in-plane velocity components sampled at 0.125 s intervals. They illustrate direction and omit vertical movement. Drag the 3D view to rotate the camera.</p>
+<h3>Resolution and checks</h3>
+<p>A staggered 60 × 50 × 56 Cartesian grid uses upwind advection, a pressure projection and a constant effective viscosity of 0.0002 m²/s. Moving masks represent the 12 spines, end structures, plate and 19 shelf levels per caddy. The model approximates tangential shelf drag. It resolves roughly two cells per shelf spacing. The STEP overlay has finer detail than the simulated surfaces.</p>
+<p>At saved times the fixed-wall RMS velocity stayed below 0.002 mm/s and the maximum discrete velocity divergence was below 10⁻¹⁰ s⁻¹. Repeating the first clockwise passage with a 1/640 s time step changed all four regional means by less than 1% at matching times. These checks do not establish spatial convergence. The grid, simplified shelf resistance, assumed flow and short time window limit quantitative accuracy. The stopped branch retains some initial drift, especially in the lower center.</p>
+<p>The nest band covers radii 230–360 mm and heights −300 to 180 mm. The two scanner regions use the same heights. The lower center uses radius below 185 mm and heights −410 to −110 mm. Values use stationary-frame speed. No deflectors or labware are fitted in this playback.</p></div></div>
+</main><footer><div class="bar wrap"><a href="index.html">Engineering journal</a><a href="#motion">Back to playback</a></div></footer>
+<script src="timing.js"></script><script src="assembly.js"></script><script src="sweep-cad.js"></script><script src="sweep-scene.js"></script><script src="motion.js"></script></body></html>

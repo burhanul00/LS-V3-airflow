@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labware Storage V3 | Airflow study</title>
+<meta name="description" content="Explore airflow around the carousel and scanner with an interactive STEP overlay, velocity maps and numerical checks.">
+<link rel="stylesheet" href="journal.css"></head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="#summary"><svg width="37" height="32" viewBox="0 0 37 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 8h9c9 0 7 14 16 14h7M2 15h8c7 0 5 14 16 14h3M2 22h6c6 0 5-19 17-19h9M24 10h10"/></svg>LS <span>Engineering Journal</span></a>
+<nav><a href="#summary">Summary</a><a href="#simulation">3D viewer</a><a href="#scanner">Results</a><a href="#trials">Trials</a><a href="compare.html">Empty carousel</a><a href="#checks">Methods</a></nav>
+<button id="share"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.1l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span aria-live="polite">Copy link</span></button></div></header>
+<main class="wrap">
+<div class="hero" id="summary">
+<article class="intro">
+<div class="eyebrow">Cellmatic V3 &nbsp; / &nbsp; Airflow study</div>
+<h1>Airflow inside <br>Labware Storage</h1>
+<p>Journal prepared by <strong>Burhanul and his AI assistant</strong><br><strong>Contact:</strong> <a href="mailto:burhanul@formulatrix.com">burhanul@formulatrix.com</a></p>
+<p class="lead">Air reaches both gaps behind the scanner in the model. The flow is uneven, with small pockets of slower air near the back cover.</p>
+<p>At an assumed <strong>5 L/s</strong>, air moves below 0.01 m/s in <strong>8.3%</strong> of the cover gap, compared with <strong>1.5%</strong> of the rear wall gap.</p>
+<div class="actions"><a class="primary" href="rpm.html">Compare 0–6 rpm and vanes</a><a class="under" href="rpm.html?pair=UT&amp;rpm=6#collar">Adjust the vane angle</a><a class="under" href="combined.html">Original 1 rpm study</a><a class="under" href="motion.html">Watch rotating airflow</a><a class="under" href="#behind-scanner">Inspect the scanner</a><a class="under" href="#scanner">Read the results</a><a class="under" href="compare.html">Compare rotation and deflectors</a></div>
+<p class="limit">The installed airflow is unmeasured. This simulation cannot establish hydrogen peroxide coverage or sterilization.</p>
+</article>
+<div id="simulation">
+<div class="visual">
+<div class="stage"><div class="hud"><span id="viewname">3D &nbsp; / &nbsp; Overview</span><button id="expand">Full controls</button></div>
+<canvas id="view" aria-label="Interactive airflow paths over the labware storage CAD assembly" width="1120" height="1050"></canvas>
+<div class="hud bottom"><button id="motion">Pause</button><div class="legend"><div id="units">Air speed · m/s</div><div id="key"></div><div id="labels"></div></div></div>
+</div>
+<div id="views"><button data-view="overview">Overview</button><button data-view="top">Carousel</button><button data-view="nests">Nests</button><button data-view="rear">Behind scanner</button><button data-view="ports">Inlet</button></div>
+<small id="help">Loading the interactive model…</small>
+</div>
+<aside>
+<button id="mode3">3D overlay</button><button id="mode2">CFD sections</button>
+<div id="sceneControls">
+<p id="note"></p>
+<div class="row"><button id="play">Pause</button><button id="home">Reset</button><label><input type="checkbox" id="xray">X-ray flow</label></div>
+<label for="seeds">Streamlines through</label>
+<select id="seeds"><option value="3">Whole enclosure</option><option value="1">Scanner gaps</option><option value="0">Lower inlet</option><option value="2">Interior air</option></select>
+<label for="zoom">Zoom</label><input id="zoom" type="range" min=".55" max="3.5" step=".01" value="1">
+<div class="row"><label><input type="checkbox" id="cad" checked>STEP parts</label><label><input type="checkbox" id="flow" checked>Airflow</label><label><input type="checkbox" id="labels3" checked>Labels</label></div>
+<details open><summary>Model layers</summary>
+<div class="layers"><label><input type="checkbox" id="scannerCAD">Scanner</label><label><input type="checkbox" id="rackCAD">Carousel</label><label><input type="checkbox" id="nestsCAD">Nest hardware</label><label><input type="checkbox" id="filterCAD">HEPA housing</label><label><input type="checkbox" id="shellCAD">Enclosure</label><label><input type="checkbox" id="frontCAD">Front frame</label><label><input type="checkbox" id="glassCAD">Window panels</label><label><input type="checkbox" id="bounds">Chamber outline</label><label><input type="checkbox" id="loads">Assumed load</label><label><input type="checkbox" id="simplified">CFD outlines</label></div></details>
+</div><div id="sliceControls">
+<button id="scan">Scanner</button><button id="port">Port section</button>
+<label for="plane">Section</label><select id="plane"><option>Top · XY</option><option>Side · YZ</option><option>Front · XZ</option></select>
+<label for="slice" id="position"></label><input type="range" id="slice" min="0" value="0">
+</div><label for="field">Field</label><select id="field"><option>Speed (m/s) · log scale</option><option>Mean air age (s)</option></select>
+
+<div id="probe">Select a cell to see its speed and mean time since entry.</div>
+<small>X-ray reveals paths behind parts. The yellow load outlines are CFD assumptions. The STEP shows nest hardware. Separate labware could not be identified.</small>
+</aside>
+</div>
+</div>
+<section id="scanner">
+<div class="side"><div class="eyebrow">Simulation results</div><h2>Behind the scanner</h2><a href="#behind-scanner" class="under">View this area in 3D</a></div>
+<article><p class="lead">Both gaps have faster average flow than the air at the same height. The averages hide slower pockets close to the cover.</p>
+<div class="scroll"><table><caption>Closed door · assumed 5 L/s inlet · 160,783 cells</caption>
+<thead><tr><th>Sample region</th><th>Mean speed<br>m/s</th><th>Mean air age<br>seconds</th><th>Volume below<br>0.01 m/s</th></tr></thead><tbody>
+<tr><th>A &nbsp; Cover gap</th><td>0.083</td><td>71.8</td><td class="em">8.3%</td></tr>
+<tr><th>B &nbsp; Rear wall gap</th><td>0.129</td><td>71.2</td><td>1.5%</td></tr>
+<tr><th>Same height band</th><td>0.066</td><td>86.2</td><td>5.1%</td></tr>
+</tbody></table></div>
+<p>Mean air age estimates how long the air has been inside since entering the inlet. A lower age indicates more recent exchange. The slow-air cutoff is descriptive and has no qualification significance.</p>
+<figure><a href="scanner.png"><img src="scanner.png" alt="Top sections showing the slow area beside the angled scanner cover and mean air age at the two sampled gaps."></a><figcaption>Open the map for full resolution. The slice is near z = 0 mm. The averages cover fluid cells between z = −300 and +180 mm, weighted by volume.</figcaption></figure>
+<h3>What changes at lower flow?</h3>
+<p>At 10 m³/h (2.78 L/s), the comparison run predicts a mean air age of about 124 seconds in both gaps. The two assumed flow rates give different exchange times, even though the geometry stays the same. The 10 m³/h value comes from a separate cabinet study.</p>
+<a class="under" href="regions.csv" download>Download all three runs as CSV</a>
+</article></section>
+<section id="trials"><div class="side"><div class="eyebrow">Hardware observations</div><h2>What the trials showed</h2></div>
+<article><p class="lead">The indicator behind the scanner showed growth in both evaluable trials. The CFD results alone cannot explain that observation.</p>
+<figure><a href="indicators.png"><img loading="lazy" src="indicators.png" alt="CCS10 trial observations. Growth behind the scanner at 24 hours in Trial 2 and 48 hours in Trial 3. Other two positions showed no growth at 48 hours."></a><figcaption>Trial 3 lacks a 24-hour entry. The recorded times identify when growth was observed. The trial records contain no local velocity measurement.</figcaption></figure>
+<h3>Why the comparison is limited</h3><p>The scanner sample covers a volume larger than the test location. The model also omits narrow shelf passages, thermal effects, fan forcing and leakage. Air age cannot predict local peroxide concentration or exposure.</p>
+<p>The available 0.514 m/s reading was taken at the open user door. It cannot supply the closed-loop inlet flow. The test record notes a gasket change after a leak, with no documented repeat smoke test before the next run.</p>
+</article></section>
+<section id="checks"><div class="side"><div class="eyebrow">Methods and verification</div><h2>From CAD to airflow</h2><a class="under" href="#simulation">Explore the model</a></div>
+<article>
+<h3>Enclosure and load</h3><p>Air enters through the lower 50 mm opening and leaves through the upper one, 600 mm above it. The door is closed and the carousel is stationary. The finer mesh contains 433 L of connected air.</p>
+<p>The viewer shows 868 selected STEP components, including 228 nest plates across 12 caddies. The solver represents each loaded bank as a solid envelope. Individual labware was not identifiable in the STEP. Paths can intersect details absent from the reduced geometry.</p>
+<figure><a href="airflow.png"><img loading="lazy" src="airflow.png" alt="Cabinet top and side sections with flow vectors and colored speed, from the lower inlet to the upper outlet."></a><figcaption>In the vertical section the lower jet turns at the first load bank. Grey marks the solids used in the calculation. White arrows show direction in the selected plane.</figcaption></figure>
+<h3>Mesh sensitivity</h3><p>Refinement reduced the cover-gap speed by <strong>26%</strong>. The result identifies a region worth checking, but the local speed is approximate.</p>
+<div class="scroll"><table><caption>Volume-weighted mean air speed at 5 L/s</caption><thead><tr><th>Fluid cells</th><th>Cover gap</th><th>Rear wall gap</th></tr></thead><tbody><tr><th>56,948</th><td>0.112 m/s</td><td>0.132 m/s</td></tr><tr><th>160,783</th><td>0.083 m/s</td><td>0.129 m/s</td></tr></tbody></table></div>
+<details><summary>Solver and transport equations</summary><p>OpenFOAM v2406 simpleFoam solved steady incompressible airflow using standard k–ε turbulence, wall functions and first-order upwind convection. The inlet velocity was uniform, with 5% turbulence intensity. Outlet pressure was fixed.</p><p>Mean air age came from a separate steady transport solve using the final face fluxes. The inlet supplies zero-age air. Effective diffusivity was 2 × 10⁻⁵ m²/s plus turbulent viscosity divided by 0.7. The outlet mean age was 86.6 s, consistent with air volume divided by throughput.</p></details>
+<details><summary>Numerical checks and sampling coordinates</summary><p>Both meshes passed checkMesh with one connected fluid region. Port resolution remained fixed. Across three runs, flow imbalance stayed below 0.00001% and sampled mean speeds changed by less than 0.01% over the final 100 iterations.</p><p>In assembly coordinates, A spans x = −266.7 to −190 mm and y = 275 to 355.1 mm. B spans x = −237 to −97.4 mm and y = 355.1 to 430.8 mm. Both use the same vertical band. The band comparison includes the two sample regions.</p></details>
+<h3>What remains unverified</h3><p>To judge the installed unit, the team needs the measured closed-door inlet flow, fan state, actual load arrangement and a local airflow or tracer comparison at the scanner. No circulation acceptance threshold has been established.</p>
+</article></section>
+<section id="sources"><div class="side"><div class="eyebrow">Study record</div><h2>Sources</h2></div><article>
+<p><strong>Design and observations.</strong> LST3000DG Labware Storage V3 full assembly, AP242 STEP export. CCS10 Labware Storage trial records and the Beta Labware Storage acceptance test.</p>
+<p><strong>Calculation.</strong> The OpenFOAM baseline and sensitivity runs are archived with their solver logs. This page presents a snapshot of the engineering journal and the fine-grid airflow field.</p>
+<p><strong>Related studies.</strong> The <a href="https://yogisetiawan-eng.github.io/VHP-Vapor-Distribution-Simulation-/journal/#m2-not">instrument cabinet journal</a> and <a href="https://yogisetiawan-eng.github.io/Cellmatic-V3-Full-System-VHP-Sim/#71-option-1-recommended-experiment-d7">full-system study</a> describe different assemblies. Their design conclusions do not transfer directly to Labware Storage.</p>
+</article></section></main>
+<footer><div class="wrap bar"><span>Labware Storage V3 &nbsp; / &nbsp; Engineering journal</span><a href="#summary">Back to top</a></div></footer>
+<script src="assembly.js"></script><script src="flow.js"></script><script src="journal.js"></script></body></html>

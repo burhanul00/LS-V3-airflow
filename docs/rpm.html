@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carousel RPM comparison | LS V3 airflow journal</title>
+<link rel="stylesheet" href="journal.css"><link rel="stylesheet" href="rpm.css"></head>
+<body><header><div class="bar wrap"><a class="brand" href="index.html"><svg width="37" height="32" viewBox="0 0 37 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 8h9c9 0 7 14 16 14h7M2 15h8c7 0 5 14 16 14h3M2 22h6c6 0 5-19 17-19h9M24 10h10"/></svg>LS <span>Engineering Journal</span></a>
+<nav><a href="#viewer">Whole LS</a><a href="#scanner">Scanner results</a><a href="#checks">Checks</a><a href="combined.html">Other vanes</a></nav><button id="copy">Copy view link</button></div></header>
+<main class="wrap">
+<div id="viewer"><div class="eyebrow">Labware Storage V3 &nbsp; / &nbsp; Empty carousel &nbsp; / &nbsp; 5 L/s assumed</div>
+<h1>How rotation speed changes airflow</h1>
+<p>Choose a simulated speed. Compare two inlet layouts on the same clock. The rpm buttons load separate simulations. Playback speed only changes how fast you watch.</p></div>
+<div class="options"><label for="layouts">Compare inlets</label><select id="layouts"><option value="NU">No vanes vs upward 20°</option><option value="NT">No vanes vs down-left 12°</option><option value="UT">Upward 20° vs down-left 12°</option></select><a href="#collar">Rotate the vane concept ↓</a></div>
+<div class="settings">
+<div><div class="title">Carousel speed · rpm</div><div class="switch speeds" role="group" aria-label="Carousel speed in rpm"><button data-rpm="0">0</button><button data-rpm="1">1</button><button data-rpm="2">2</button><button data-rpm="3">3</button><button data-rpm="4">4</button><button data-rpm="5">5</button><button data-rpm="6">6</button></div></div>
+<div><div class="title">Direction viewed from above</div><div class="switch"><button data-dir="C">Clockwise</button><button data-dir="A">Counterclockwise</button></div></div>
+<div><div class="title">Synchronized view</div><div class="switch"><button data-view="all">Whole LS</button><button data-view="scanner">Scanner</button><button data-view="slice">Slice</button></div></div>
+</div>
+<div class="stage3">
+<div class="sceneTools"><div id="pose">Opening results…</div>
+<div id="orbit"><label><input type="checkbox" id="hardware" checked> STEP</label><label id="cabinet"><input type="checkbox" id="shell" checked> Shell</label><label><input type="checkbox" id="labels" checked> Labels</label>
+<label id="zoomLabel">Zoom <input id="zoom" type="range" min=".65" max="2.4" value="1" step=".05"></label><button id="reset">Reset view</button></div>
+<div id="plane" hidden><label for="height" id="heightName">Height</label><input type="range" min="-470" max="350" value="37" id="height"><button data-z="-360">Inlet</button><button data-z="37">Scanner</button><button data-z="240">Return</button></div></div>
+<div class="pair">
+<div class="well"><div class="banner"><b id="titleN">No deflectors</b><span id="badgeN"></span></div><canvas width="1120" height="1050" id="sceneN" aria-label="Left velocity field"></canvas>
+<div class="values"><div>Cover gap <strong id="nA"></strong></div><div>Rear gap <strong id="nB"></strong></div></div></div>
+<div class="well"><div class="banner"><b id="titleU">Two upward deflectors</b><span id="badgeU"></span></div><canvas width="1120" height="1050" id="sceneU" aria-label="Right velocity field"></canvas>
+<div class="values"><div>Cover gap <strong id="uA"></strong></div><div>Rear gap <strong id="uB"></strong></div></div></div>
+<div id="loading" role="status">Loading the two velocity fields…</div></div>
+<div class="info"><div class="legend">Speed · mm/s</div><div class="scale"><div id="strip"></div><div class="ticks"><span>0</span><span>5</span><span>13</span><span>27</span><span>55</span><span>110</span><span>≥220</span></div></div><div id="readout">Live gap P10 · mm/s</div></div>
+<div class="timeline"><button id="play">Pause</button><button id="resetTime">Restart</button><input id="time" type="range" min="0" max="82" value="0" step="1" aria-label="Simulation time"><output id="clock">0.00 s</output><label>Playback <select id="rate"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div></div>
+<p class="hint" id="hint"></p>
+<div id="scanner" class="chapter"><div class="eyebrow">Matched comparison</div><h2>Behind the scanner</h2>
+<p id="liveNote" aria-live="polite"></p>
+<div class="analysis">
+<div><label>Measure<select id="metric"><option value="weak">Weaker gap P10 · mm/s</option><option value="cover">Cover gap P10 · mm/s</option><option value="rear">Rear gap P10 · mm/s</option><option value="meanA">Cover gap mean · mm/s</option><option value="meanB">Rear gap mean · mm/s</option><option value="tag">Marker left at 5 s · %</option><option value="slow">Slow volume in LS · %</option></select></label>
+<div class="series"><span id="leftSeries"></span><span id="rightSeries"></span></div>
+<canvas width="1000" height="418" id="plot" aria-label="Selected metric by simulated RPM"></canvas>
+<p class="hint" id="plotNote"></p></div>
+<div><div class="title" id="caption">Case details</div>
+<div class="scroll"><table><thead><tr><th>rpm</th><th id="leftCol"></th><th id="rightCol"></th><th>Right − left</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="hint">Tap an rpm to load both simulations. The chart and table follow the direction selected above. The stopped case is common to both directions.</p></div>
+</div></div>
+<div class="chapter story"><div><div class="eyebrow">Interpretation</div><h2>Which speed helps?</h2><a href="rpm-summary.csv" download>Download all 39 cases</a><br><a href="rpm-traces.csv" download>Download time histories</a></div>
+<div id="findings"><h3>Faster rotation helps the cabinet, but direction matters at the scanner</h3>
+<p>With the open inlet, raising the carousel from 1 to 6 rpm counterclockwise reduced the fraction of air below 10 mm/s from 17.9% to 6.2%. Clockwise at 6 rpm reduced that fraction further to 4.7%, while cover-gap P10 fell to 24.6 mm/s. A cabinet average can hide this pocket.</p>
+<h3>Which inlet to test first</h3>
+<p><a href="rpm.html?rpm=6&amp;dir=ccw&amp;pair=NU&amp;view=scanner&amp;metric=tag">Open, 6 rpm counterclockwise</a> cleared the marker fastest of the 39 runs. Just 4.9% remained after 5 s, with cover and rear P10 of 52.7 and 45.7 mm/s. Use this as a comparison point if the drive can sustain that motion.</p>
+<p><a href="rpm.html?rpm=5&amp;dir=ccw&amp;pair=NU&amp;view=scanner&amp;metric=rear">Upward vanes, 5–6 rpm counterclockwise</a> gave the strongest low-end speeds across both gaps. Rear P10 was 70.3 at 5 rpm and 69.9 mm/s at 6 rpm. Treat those as tied within model uncertainty. At 6 rpm the weaker gap reached 48.8 mm/s, highest in the sweep, but 7.9% of the marker remained. Speed alone does not show air replacement.</p>
+<h3>Did aiming down and left help?</h3>
+<p><a href="rpm.html?rpm=6&amp;dir=ccw&amp;pair=NT&amp;view=all">Down-left at 6 rpm counterclockwise</a> raised rear P10 from 45.7 to 59.3 mm/s relative to the open inlet. Cover P10 fell from 52.7 to 38.5 mm/s and the marker remaining increased from 4.9% to 11.6%. For this empty assembly, keep the adjustable design as a test fixture. This particular setting did not improve both gaps.</p>
+<p>Direction and tilt both change between the two vane designs. A matched-tilt test would be needed to separate their effects.</p></div></div>
+<section class="chapter story" id="collar"><div><div class="eyebrow">Adjustable inlet concept</div><h2>Rotate the vane pair</h2>
+<p>Look into the lower port from the front. Rotate both vanes together about the inlet axis. Tilt sets the bend away from straight ahead.</p>
+<div class="dials"><label for="roll">Direction <output id="rollText"></output></label><input type="range" id="roll" min="0" max="360" step="1" value="135">
+<label for="tilt">Tilt <output id="tiltText"></output></label><input type="range" id="tilt" min="0" max="20" value="12"></div>
+<div class="options"><button id="up">Up 20°</button><button id="diag">Down-left 12°</button></div>
+<p id="turnStatus" class="hint"></p><button id="compareTilt">View both simulated pairs ↑</button></div>
+<div><canvas id="fixture" width="1040" height="545" aria-label="Front and side diagram of the proposed rotatable vane pair"></canvas>
+<p><b>Use a lockable ring for trials.</b> Set its direction between runs. Use a separate tilt adjustment or swappable inserts. Turning the 20° pair alone keeps the full 20° bend. The down-left trial reduces it to 12° as well.</p>
+<p>At 12°, the two 49.2 mm wide blades sweep a diameter of about 66 mm around the 50 mm opening, before supports or thickness. Mounting inside the enclosure would require a clearance check against the door, carousel and moving parts. The ring, locking mechanism and pressure losses still need verification.</p>
+<p class="hint">This drawing shows geometry only. The airflow comparison uses fixed vane positions throughout each run. The arrow shows blade direction, not a measured jet angle.</p></div></section>
+<div id="checks" class="chapter story"><div><div class="eyebrow">Verification</div><h2>Scope and limits</h2>
+<p><a href="combined.html#methods">Original model and vane comparison</a></p><p><a href="compare.html?view=eU,xy,11,age,1,0,0#hardware">Inspect the two upward vanes</a></p></div>
+<div><h3>Fixed conditions</h3><p>The door is closed. All 12 caddies are installed with no labware. Both 50 mm ports carry an assumed 5 L/s, with the lower inlet and upper return on the front window. The upward pair begins 18.2 mm inside the window. The vanes have 24.6 mm spacing, 49.2 mm span and 48.3 mm length. Each is inclined 20° upward.</p>
+<h3>Simulated rpm and playback</h3><p>For each inlet, the cases start from the same field after a 12 s stationary run. Rotation ramps linearly to the indicated speed in 0.5 s. Each simulation covers 10.25 s, then playback loops. At 6 rpm that is one revolution. The playback control changes viewing time only. The rpm settings are simulation inputs. Continuous speeds, motor torque, acceleration and mechanical clearances require separate verification.</p>
+<h3>Reading the scanner results</h3><p>At each saved instant, 10% of the air volume in a gap moves at or below its P10 speed. P10 highlights slower pockets. The two values below each assembly are instantaneous. For the table, the 41 samples from 5.25 to 10.25 s give one complete caddy spacing per rpm. Each gap’s P10 is averaged separately. The lower of these two averages is the weaker gap score.</p><p>Both sampling regions span z = −300 to +180 mm. The cover gap lies at x ≤ −190 mm and y = 275 to 355.1 mm. The rear gap lies at x = −237 to −97.4 mm and y ≥ 355.1 mm. A passive marker initially fills both gaps. Its fraction remaining there after 5 s includes re-entry. Lower values suggest faster local clearing. Numerical diffusion affects this estimate.</p>
+<h3>Model and checks</h3><div id="quality"><p>Each of 39 cases passed checks on all 83 saved times, carousel angle, velocity range, marker bounds and volume balance. Peak sampled divergence was below 5 × 10⁻¹⁴ s⁻¹. Repeating the open and upward 6 rpm counterclockwise runs at 640 instead of 320 steps/s changed matched gap means and P10 by less than 1.8%, and five-second marker results by less than 0.09 percentage points. These checks do not bound spatial or model error.</p>
+<p>The down-left pair starts at the same offset, bends 12° and points halfway between down and left from the front. The 93,455-cell stationary OpenFOAM mesh passed checkMesh with two faces over 70° non-orthogonality. At iteration 500, flow imbalance was below 0.00004%. Between iterations 400 and 500 both gap means changed by less than 0.03%. A bare run on the deformed mesh shifted stationary gap means by about 2.4% versus the original bare mesh. The resulting inlet momentum at roughly 83 mm was 7.7° left and 7.1° down.</p></div>
+<p>The transient model uses a staggered 60 × 50 × 56 Cartesian grid with a pressure projection, immersed moving masks, upwind transport and 0.0002 m²/s effective viscosity and marker diffusivity. The near-inlet flow is constrained by a stationary OpenFOAM solution for each layout. This approximates the jet without resolving each vane again. Feedback of carousel motion into the original inlet calculation is omitted.</p>
+<p>Regional measures use the original solver grid. The viewer interpolates a compressed 30 × 25 × 28 field with additional 12 × 12 × 56 sampling around the scanner. Traces illustrate three-dimensional velocity with extra seeds near the scanner and inlet. Dot density has no quantitative meaning. The nonlinear color scale saturates at 220 mm/s.</p>
+<p>The results compare air movement over a short interval. They do not establish steady operation, vapor exposure or sterilization performance.</p></div></div>
+</main><footer><div class="bar wrap"><a href="index.html">Engineering journal</a><a href="#viewer">Back to viewer</a></div></footer>
+<script src="rpm-data.js"></script><script src="assembly.js"></script><script src="volume-cad.js"></script><script src="rpm-volume.js"></script><script src="rpm.js"></script></body></html>
