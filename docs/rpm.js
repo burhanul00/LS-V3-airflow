@@ -57,10 +57,12 @@ function paint(){
  }
  if(ready)for(let p of panels)render(p.canvas,cfg,p.key,n,p.trail,p.field)
 }
+const speedCV={"N0":3.10274463202439,"U0":2.7080687928536586,"NC":2.5995813760731705,"UC":2.2031758554390244,"NA":2.7803175513414633,"UA":2.332755282585366,"NC2":2.157313718317073,"UC2":1.8041305566585366,"NA2":2.305041024682927,"UA2":1.8786098550731707,"NC3":1.8399035009268292,"UC3":1.536018830097561,"NA3":1.9446980268048781,"UA3":1.5592974001951219,"NC4":1.6105658363170732,"UC4":1.350342431317073,"NA4":1.6793038062926828,"UA4":1.3395449046829269,"NC5":1.4432027562682928,"UC5":1.220552164707317,"NA5":1.4843312707317073,"UA5":1.1882777977560977,"NC6":1.3158506677804878,"UC6":1.1256830721219513,"NA6":1.3359020851463415,"UA6":1.0802708761707318,"T0":2.684389979195122,"TC":2.198095358097561,"TA":2.371455761487805,"TC2":1.7814462121463415,"TA2":1.933231423512195,"TC3":1.504219473195122,"TA3":1.6187300287804878,"TC4":1.317023302902439,"TA4":1.3992974673414633,"TC5":1.1882396002195121,"TA5":1.246177947,"TC6":1.0949025839268292,"TA6":1.1346820493414633};
 function plot(){
  let field=$('metric').value,up=!['tag','slow'].includes(field);
  const speeds=[0,1,2,3,4,5,6];
- const series=[...pairID].map(k=>speeds.map(i=>stat(k,i)[field]));
+ const isCV=field==='cv',display=isCV?x=>x.toFixed(2):fmt;
+ const series=[...pairID].map(k=>speeds.map(i=>isCV?speedCV[key(k,i)]:stat(k,i)[field]));
  const low=Math.max(0,Math.floor(Math.min(...series.flat())*.9)),high=Math.ceil(Math.max(...series.flat())*1.08);
  const a=$('plot').getContext('2d'),x=i=>84+i*142,y=v=>332-283*(v-low)/(high-low);
  a.clearRect(0,0,1000,418);a.font='24px Arial';a.textAlign='right';a.fillStyle='#435e72';
@@ -81,10 +83,10 @@ function plot(){
  });
  $('caption').textContent=$('metric').selectedOptions[0].textContent+' · '+dirs[dir];
  $('rows').innerHTML=speeds.map(i=>{
-    let A=series[0][i],B=series[1][i],d=B-A;return '<tr class="'+(i===rpm?'selected':'')+'"><td><button data-speed="'+i+'">'+i+'</button></td><td>'+fmt(A)+'</td><td>'+fmt(B)+'</td><td>'+(d>=.05?'+':'')+fmt(d)+'</td></tr>'
+    let A=series[0][i],B=series[1][i],d=B-A;return '<tr class="'+(i===rpm?'selected':'')+'"><td><button data-speed="'+i+'">'+i+'</button></td><td>'+display(A)+'</td><td>'+display(B)+'</td><td>'+(d>=(isCV ? .005 : .05)?'+':'')+display(d)+'</td></tr>'
  }).join('');
  for(let b of all('[data-speed]'))b.onclick=()=>{rpm=+b.dataset.speed;reload();$('viewer').scrollIntoView()};
- $('plotNote').textContent=(up?'Higher indicates faster air. Speed values average the last five seconds.':'Lower is better. The last column shows percentage points.')+' Lines connect simulated speeds. Click the plot to select an rpm.';
+ $('plotNote').textContent=(isCV?'Lower CV means more uniform speeds. CV divides the spatial standard deviation of speed by mean speed at each instant, averaged over the final five seconds.':up?'Higher indicates faster air. Speed values average the last five seconds.':'Lower is better. The last column shows percentage points.')+' Lines connect simulated speeds. Click the plot to select an rpm.';
  const open=stat(pairID[0]),pair=stat(pairID[1]);
  for(let i=0;i<2;i++){
    let v=pairID[i],h=i?'right':'left';

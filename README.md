@@ -3,7 +3,24 @@ Cellmatic LS V3 airflow simulation
 
 [Engineering journal](https://labware-storage-v3-airflow.formulatrix-5041.chatgpt.site/) · [Whole LS viewer](https://labware-storage-v3-airflow.formulatrix-5041.chatgpt.site/rpm?rpm=6&pair=NU&dir=ccw&view=all) · [Upward vs down-left behind the scanner](https://labware-storage-v3-airflow.formulatrix-5041.chatgpt.site/rpm?rpm=6&pair=UT&dir=ccw&view=scanner) · [Adjustable vane concept](https://labware-storage-v3-airflow.formulatrix-5041.chatgpt.site/rpm#collar)
 
-## Latest comparison
+## Final design recommendation
+
+**Prototype counterclockwise rotation with two removable 20° upward vanes at the lower inlet.** Evaluate 5–6 rpm viewed from above, subject to drive limits and clearance. Keep the open inlet as a control. The recommendation targets a more even distribution of air speeds and stronger low-speed pockets behind the scanner.
+
+[Decision and evidence](https://labware-storage-v3-airflow.formulatrix-5041.chatgpt.site/#decision) · [Interactive speed variation chart](https://labware-storage-v3-airflow.formulatrix-5041.chatgpt.site/rpm?rpm=6&dir=ccw&pair=NU&metric=cv#scanner) · [All 39 results](docs/rpm-distribution.csv)
+
+| Empty carousel | Volume below 10 mm/s | Speed CV | Marker left at 5 s |
+|---|---:|---:|---:|
+| Stopped, open | 35.7% | 3.10 | 5.91% |
+| Stopped, upward | 37.2% | 2.71 | 9.57% |
+| 6 rpm CCW, open | 6.2% | 1.34 | 4.90% |
+| 6 rpm CCW, upward | 6.3% | 1.08 | 7.85% |
+
+Rotation accounts for the reduction in slow-air volume. At 6 rpm, adding upward vanes reduced speed variation by 19% and increased rear-gap P10 by 53% relative to the open inlet. The combined case ranked first on both speed uniformity and weaker-gap P10. The difference from the next case in uniformity is small. The open inlet gave faster local clearing, so use a removable pair until tests confirm the benefit with representative loads.
+
+The speed coefficient of variation (CV) is the spatial standard deviation of air speed divided by mean speed. Lower is more uniform. Each result averages the saved cv column in [time histories](docs/rpm-traces.csv) over 5.25 through 10.25 s. Percent changes use unrounded values. The nominal 5–6 rpm range is based on 70.3 and 69.9 mm/s rear P10 with upward vanes. Verify installed flow, pressure drop and scanner gaps before release.
+
+## Scanner comparison
 
 The 39 runs cover an empty carousel with 12 caddies, a closed door and an assumed 5 L/s through the lower inlet to the upper return. Each inlet has a stopped reference and both directions from 1 to 6 rpm. Rotation direction is viewed from above.
 

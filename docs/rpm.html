@@ -3,7 +3,7 @@
 <title>Carousel RPM comparison | LS V3 airflow journal</title>
 <link rel="stylesheet" href="journal.css"><link rel="stylesheet" href="rpm.css"></head>
 <body><header><div class="bar wrap"><a class="brand" href="index.html"><svg width="37" height="32" viewBox="0 0 37 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 8h9c9 0 7 14 16 14h7M2 15h8c7 0 5 14 16 14h3M2 22h6c6 0 5-19 17-19h9M24 10h10"/></svg>LS <span>Engineering Journal</span></a>
-<nav><a href="#viewer">Whole LS</a><a href="#scanner">Scanner results</a><a href="#checks">Checks</a><a href="combined.html">Other vanes</a></nav><button id="copy">Copy view link</button></div></header>
+<nav><a href="#viewer">Whole LS</a><a href="#scanner">Scanner results</a><a href="index.html#decision">Final decision</a><a href="combined.html">Other vanes</a></nav><button id="copy">Copy view link</button></div></header>
 <main class="wrap">
 <div id="viewer"><div class="eyebrow">Labware Storage V3 &nbsp; / &nbsp; Empty carousel &nbsp; / &nbsp; 5 L/s assumed</div>
 <h1>How rotation speed changes airflow</h1>
@@ -31,7 +31,7 @@
 <div id="scanner" class="chapter"><div class="eyebrow">Matched comparison</div><h2>Behind the scanner</h2>
 <p id="liveNote" aria-live="polite"></p>
 <div class="analysis">
-<div><label>Measure<select id="metric"><option value="weak">Weaker gap P10 · mm/s</option><option value="cover">Cover gap P10 · mm/s</option><option value="rear">Rear gap P10 · mm/s</option><option value="meanA">Cover gap mean · mm/s</option><option value="meanB">Rear gap mean · mm/s</option><option value="tag">Marker left at 5 s · %</option><option value="slow">Slow volume in LS · %</option></select></label>
+<div><label>Measure<select id="metric"><option value="weak">Weaker gap P10 · mm/s</option><option value="cover">Cover gap P10 · mm/s</option><option value="rear">Rear gap P10 · mm/s</option><option value="meanA">Cover gap mean · mm/s</option><option value="meanB">Rear gap mean · mm/s</option><option value="tag">Marker left at 5 s · %</option><option value="cv">Speed variation · CV</option><option value="slow">Slow volume in LS · %</option></select></label>
 <div class="series"><span id="leftSeries"></span><span id="rightSeries"></span></div>
 <canvas width="1000" height="418" id="plot" aria-label="Selected metric by simulated RPM"></canvas>
 <p class="hint" id="plotNote"></p></div>
@@ -40,9 +40,9 @@
 <p class="hint">Tap an rpm to load both simulations. The chart and table follow the direction selected above. The stopped case is common to both directions.</p></div>
 </div></div>
 <div class="chapter story"><div><div class="eyebrow">Interpretation</div><h2>Which speed helps?</h2><a href="rpm-summary.csv" download>Download all 39 cases</a><br><a href="rpm-traces.csv" download>Download time histories</a></div>
-<div id="findings"><h3>Faster rotation helps the cabinet, but direction matters at the scanner</h3>
+<div id="findings"><h3>Prototype rotation with removable upward vanes</h3><p>At 6 rpm counterclockwise, the upward pair reduced the cabinet speed coefficient of variation from 1.34 to 1.08 versus the open inlet. This was the most uniform speed distribution in the 39 runs. The open inlet cleared the scanner gaps faster. <a href="index.html#decision">Read the final comparison</a> or <a href="rpm-distribution.csv">download the results</a>.</p><h3>Faster rotation helps the cabinet, but direction matters at the scanner</h3>
 <p>With the open inlet, raising the carousel from 1 to 6 rpm counterclockwise reduced the fraction of air below 10 mm/s from 17.9% to 6.2%. Clockwise at 6 rpm reduced that fraction further to 4.7%, while cover-gap P10 fell to 24.6 mm/s. A cabinet average can hide this pocket.</p>
-<h3>Which inlet to test first</h3>
+<h3>Choosing between uniformity and local clearing</h3>
 <p><a href="rpm.html?rpm=6&amp;dir=ccw&amp;pair=NU&amp;view=scanner&amp;metric=tag">Open, 6 rpm counterclockwise</a> cleared the marker fastest of the 39 runs. Just 4.9% remained after 5 s, with cover and rear P10 of 52.7 and 45.7 mm/s. Use this as a comparison point if the drive can sustain that motion.</p>
 <p><a href="rpm.html?rpm=5&amp;dir=ccw&amp;pair=NU&amp;view=scanner&amp;metric=rear">Upward vanes, 5–6 rpm counterclockwise</a> gave the strongest low-end speeds across both gaps. Rear P10 was 70.3 at 5 rpm and 69.9 mm/s at 6 rpm. Treat those as tied within model uncertainty. At 6 rpm the weaker gap reached 48.8 mm/s, highest in the sweep, but 7.9% of the marker remained. Speed alone does not show air replacement.</p>
 <h3>Did aiming down and left help?</h3>
